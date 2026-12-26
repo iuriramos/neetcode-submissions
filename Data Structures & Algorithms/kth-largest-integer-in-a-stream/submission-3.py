@@ -1,0 +1,24 @@
+from collections import deque
+from itertools import islice
+import heapq
+
+class KthLargest:
+
+    def __init__(self, k: int, nums: List[int]):
+        if k < 1:
+            raise ValueError('k >= 1')
+        # self.sliding_window = deque(
+        #     itertools.islice(sorted(nums, reverse=True), k))
+        self.k = k
+        self.heap = list(islice(sorted(nums, reverse=True), k))
+        heapq.heapify(self.heap)
+
+
+    def add(self, val: int) -> int:
+        if len(self.heap) < self.k:
+            heapq.heappush(self.heap, val) 
+        elif val > self.heap[0]:
+            heapq.heappushpop(self.heap, val)
+        return self.heap[0]
+
+        
